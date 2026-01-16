@@ -90,7 +90,8 @@ select * from grades where studentid='sv03';
 -- Câu 2 (Transaction - 2đ):
 start transaction;
 insert into students(StudentID, FullName) values
-('SV', 'Ha Bich Ngoc');
+('SV02', 'Ha Bich Ngoc');
+
 update students 
 set TotalDebt =	5000000
 where StudentID = 'SV02';
@@ -134,7 +135,7 @@ begin
     where StudentID = 'SV01';
     
     select TotalDebt into v_totalDebt
-	from StudentID
+	from Students
     where StudentID = 'SV01';
     
 	if v_totalDebt < 0 then 
@@ -184,7 +185,7 @@ begin
 	insert into GradeLog (StudentID, OldScore, NewScore, ChangeDate) values
         (p_StudentID,v_oldScore,null,now());
         
-	delete from Grade
+	delete from Grades
 	where studentID = p_StudentID and SubjectID = p_SubjectID;
  
 	if ROW_COUNT() = 0 then
